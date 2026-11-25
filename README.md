@@ -1,206 +1,411 @@
+# 🧠 MindEase
+
+## Student–Teacher Counselling Management System
+
 <div align="center">
 
-# 🧠 MindEase
-### Student–Teacher Counselling Management System
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Gemma AI](https://img.shields.io/badge/Gemma_AI-Ollama_Local-8E75B2?style=for-the-badge&logo=google&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-Deployment_Target-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Gemma AI](https://img.shields.io/badge/Gemma_AI-Ollama_Local-8E75B2?style=for-the-badge&logo=google&logoColor=white)](https://ollama.com/)
-[![Google Cloud](https://img.shields.io/badge/Google_Cloud-Deployment_Ready-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://cloud.google.com/)
-
-*A privacy-first, structured, and AI-assisted counselling platform bridging academic performance and student well-being.*
+**A privacy-conscious, structured, and AI-assisted counselling platform connecting academic performance with student well-being.**
 
 </div>
 
 ---
 
 ## 📋 Table of Contents
+
 - [🧩 Problem Statement](#-problem-statement)
 - [🌱 Project Overview](#-project-overview)
 - [🏗️ System Architecture](#️-system-architecture)
 - [✨ Key Features](#-key-features)
-- [🤖 Responsible AI Usage (Gemma AI)](#-responsible-ai-usage-gemma-ai)
+- [🤖 Responsible AI Usage](#-responsible-ai-usage-gemma-ai)
 - [📊 Google Technologies Integration](#-google-technologies-integration)
-- [🔐 Security & Privacy](#-security--privacy)
+- [🔐 Security and Privacy](#-security-and-privacy)
 - [🧱 Tech Stack](#-tech-stack)
 - [📂 Project Structure](#-project-structure)
-- [⚙️ Setup & Installation](#️-setup--installation)
+- [⚙️ Setup and Installation](#️-setup-and-installation)
 - [🧪 Demo Roles](#-demo-roles)
 - [🌟 Key Highlights](#-key-highlights)
+- [🏁 Conclusion](#-conclusion)
 
 ---
 
 ## 🧩 Problem Statement
-Educational institutions often lack a secure, structured, and continuous counselling system. Traditional counselling methods rely on informal, unrecorded interactions that are difficult to track and fail to support long-term follow-ups, proactive performance-based intervention, or analytics-driven institutional insights.
+
+Educational institutions often lack a secure, structured, and continuous counselling management system.
+
+Traditional counselling methods frequently rely on informal interactions that are difficult to document, monitor, and follow up on. They may also lack mechanisms for identifying students who need support based on academic performance and for generating institutional insights.
+
+There is a need for a centralized platform that connects student support, teacher guidance, academic monitoring, and responsible technology.
 
 ---
 
 ## 🌱 Project Overview
-**MindEase** is a web-based Student–Teacher Counselling Management System designed to provide a confidential, structured, and scalable support ecosystem for educational institutions. 
 
-The platform empowers three core user groups:
-* **👩‍🎓 Students:** Seek academic, mental, personal, or health guidance without stigma or hesitation, with optional anonymity.
-* **👨‍🏫 Teachers:** Deliver timely, empathetic, and context-aware guidance supported by performance triggers and local AI drafting.
-* **🛠️ Administrators:** Monitor institutional counselling trends, manage mentor-mentee assignments, and measure program effectiveness without compromising student privacy.
+**MindEase** is a web-based Student–Teacher Counselling Management System designed to provide a structured platform for counselling and student support in educational institutions.
+
+The platform connects three major user groups:
+
+- **👩‍🎓 Students:** Submit counselling requests, communicate with teachers, and maintain counselling history.
+- **👨‍🏫 Teachers:** Provide guidance, monitor academic performance, and use AI-assisted response suggestions.
+- **🛠️ Administrators:** Manage users, assign students to teachers, and monitor counselling activities through analytics.
+
+MindEase focuses on:
+
+- Confidential counselling interactions
+- Continuous follow-up conversations
+- Academic performance-based intervention
+- Responsible AI assistance
+- Data-driven institutional insights
 
 ---
 
 ## 🏗️ System Architecture
 
+MindEase follows a layered architecture in which the frontend communicates with the Flask backend, which manages database operations, counselling workflows, reporting, and AI-assisted suggestions.
+
 ```text
 +-------------------------------------------------------------------+
-|                        Client Layer (Web UI)                      |
-|      Student Portal   |   Teacher Portal   |   Admin Dashboard    |
-|               (HTML5, CSS3, Google Charts, GA4 Tag)               |
-+---------------------------------+---------------------------------+
-                                  | HTTPS / Session Auth
-                                  v
+|                        PRESENTATION LAYER                         |
+|                                                                   |
+|       Student Portal       Teacher Portal      Admin Dashboard    |
+|                                                                   |
+|                    HTML, CSS, JavaScript                          |
++--------------------------------+----------------------------------+
+                                 |
+                                 | HTTP Requests / Sessions
+                                 v
 +-------------------------------------------------------------------+
-|                   Application Layer (Python / Flask)              |
-|  • Role-Based Access Control (RBAC)  • Excel Parser (Pandas)      |
-|  • Session & Conversation Manager    • Report Exporter (OpenPyXL) |
-+----------------+---------------------------------+----------------+
-                 | Parameterized SQL               | Local REST API
-                 v                                 v
-+---------------------------------+   +-----------------------------+
-|      Data Persistence Layer     |   |      Local AI Engine        |
-|         MySQL Database          |   |   Gemma AI via Ollama       |
-|  (Users, Sessions, Logs, Marks) |   |  (Draft Response Assistant) |
-+---------------------------------+   +-----------------------------+
-🌟 Key Features
-👩‍🎓 Student Module
-Account & Privacy Control: Secure authentication, profile management, and optional anonymous counselling requests.
+|                     APPLICATION LAYER                             |
+|                                                                   |
+|                       Python / Flask                              |
+|                                                                   |
+|  +------------------+  +------------------+  +-----------------+  |
+|  | Authentication  |  | Counselling      |  | Academic        |  |
+|  | and RBAC         |  | Management       |  | Performance     |  |
+|  +------------------+  +------------------+  +-----------------+  |
+|                                                                   |
+|  +------------------+  +------------------+  +-----------------+  |
+|  | Session and      |  | Excel Processing |  | Report          |  |
+|  | Conversation     |  |                  |  | Generation      |  |
+|  +------------------+  +------------------+  +-----------------+  |
++----------------------+----------------------+--------------------+
+                       |                      |
+                       | SQL Queries          | Local AI API
+                       v                      v
++--------------------------------+  +-------------------------------+
+|       DATA LAYER                |  |         AI LAYER              |
+|                                |  |                               |
+|       MySQL Database           |  |       Gemma AI                 |
+|                                |  |       Through Ollama          |
+|  Users                         |  |                               |
+|  Counselling Requests          |  |  AI-Assisted Draft Responses  |
+|  Counselling Conversations     |  |                               |
+|  Academic Performance          |  |  Teacher Review and Approval  |
+|  Feedback and Reports          |  |                               |
++--------------------------------+  +-------------------------------+
+```
 
-Categorized Requests: Submit counselling requests tailored to Academic, Mental, Personal, or Health needs.
+### Architecture Workflow
 
-Continuous Conversations: View, track, and continue private, threaded counselling discussions.
+1. Users interact with the application through their respective dashboards.
+2. The Flask backend authenticates users and handles role-specific operations.
+3. Counselling information and academic records are managed through the MySQL database.
+4. Teachers can use Gemma AI to generate draft responses for counselling conversations.
+5. Academic records uploaded through Excel can support performance-based counselling identification.
+6. Administrators can view counselling activity through dashboard visualizations.
 
-Two-Way Outreach: Receive, review, and accept or decline counselling invitations initiated by faculty.
+---
 
-Longitudinal History & Feedback: Maintain a complete record of past sessions and submit post-session ratings and feedback.
+## ✨ Key Features
 
-👨‍🏫 Teacher Module
-Case Management: View assigned student requests and manage active counselling threads.
+### 👩‍🎓 Student Module
 
-AI-Assisted Drafting: Generate empathetic, context-aware response drafts using Gemma AI before reviewing and sending.
+- **Secure Authentication:** Student login and profile management.
+- **Categorized Counselling Requests:** Submit requests under Academic, Mental, Personal, or Health categories.
+- **Continuous Conversations:** View and continue counselling discussions with assigned teachers.
+- **Teacher-Initiated Requests:** Receive counselling invitations from teachers and accept or reject them.
+- **Counselling History:** Maintain records of previous counselling interactions.
+- **Feedback System:** Submit ratings and feedback after counselling sessions.
+- **Privacy Options:** Support for anonymous counselling requests where implemented.
 
-Academic Performance Triggers: Upload student marks and attendance sheets via Excel (.xlsx/.xls) to automatically flag students needing proactive support.
+### 👨‍🏫 Teacher Module
 
-Proactive Intervention: Initiate direct counselling requests to at-risk students.
+- **Counselling Management:** View assigned student requests and manage conversations.
+- **AI-Assisted Drafting:** Generate suggested responses using Gemma AI.
+- **Academic Performance Monitoring:** Upload student marks and attendance through Excel files.
+- **Performance-Based Intervention:** Identify students who may benefit from additional academic support.
+- **Proactive Counselling:** Initiate counselling requests to students.
+- **Counselling History:** Track previous interactions and student feedback.
+- **Excel Reporting:** Export counselling reports for institutional use.
 
-Reporting & Exports: Track session histories, view student feedback, and export structured counselling reports to Excel.
+### 🛠️ Admin Module
 
-🛠️ Admin Module
-Role-Based User Management: Manage accounts and permissions across Student, Teacher, and Admin roles.
+- **Role-Based User Management:** Manage Student, Teacher, and Admin accounts.
+- **Teacher Assignment:** Assign students to designated teachers.
+- **Counselling Monitoring:** Monitor counselling request statuses and activity.
+- **Analytics Dashboard:** View counselling trends and category-wise statistics.
+- **Feedback Monitoring:** Review student feedback and ratings, with anonymity considered where supported.
 
-Mentor-Mentee Mapping: Assign students to designated faculty counsellors.
+---
 
-Privacy-Preserving Oversight: Monitor session statuses and resolution metrics while preserving student anonymity where requested.
+## 🤖 Responsible AI Usage (Gemma AI)
 
-Visual Analytics Dashboard: Track real-time counselling trends, category distributions, and anonymous student satisfaction ratings.
+MindEase integrates **Gemma AI through Ollama** to assist teachers in preparing counselling responses.
 
-🤖 Responsible AI Usage (Gemma AI)
-MindEase implements a Human-in-the-Loop (HITL) AI architecture to ensure ethical and safe support:
+The system follows a Human-in-the-Loop approach.
 
-Assistive Drafting Only: Gemma AI runs locally via Ollama to suggest empathetic, structured reply drafts based on conversation context.
+### How AI Assistance Works
 
-Mandatory Human Review: Teachers retain full editorial control—every AI suggestion must be reviewed, edited, and explicitly approved by a human counsellor before delivery.
+1. A teacher opens an existing counselling conversation.
+2. The application provides relevant conversation context to the AI component.
+3. Gemma AI generates a suggested response.
+4. The teacher reviews and edits the suggestion.
+5. The teacher decides whether to send the final response.
 
-Zero Autonomous Decisions: The AI never diagnoses, triages, or communicates directly with students.
+### Responsible AI Principles
 
-Data Sovereignty: Local inference ensures sensitive student conversations never leave the institutional server environment.
+- **Assistive, Not Autonomous:** AI supports teachers rather than replacing them.
+- **Human Review:** Teachers retain control over final counselling responses.
+- **No Automated Counselling Decisions:** AI suggestions are not intended to replace professional human judgment.
+- **Context-Aware Suggestions:** Responses are generated using relevant conversation context.
 
-📊 Google Technologies Integration
-Technology	Role in MindEase	Privacy & Implementation Details
-Google Analytics (GA4)	Platform Adoption & Engagement	Tracks active users, session frequency, and feature adoption. Strictly excludes all counselling message text and personal student identifiers.
-Google Charts	Admin Visual Analytics	Renders interactive charts on the Admin Dashboard for session statuses (Pending / Responded / Ended), category trends, and activity volume.
-Google Cloud	Deployment-Ready Infrastructure	Architected for seamless deployment on Google Cloud App Engine or Compute Engine with Cloud SQL (MySQL) integration.
-🔐 Security & Privacy
-Role-Based Access Control (RBAC): Strict route protection isolating Student, Teacher, and Admin endpoints.
+---
 
-Confidentiality & Anonymity: Dedicated privacy flags shield student identities in sensitive sessions and admin audits.
+## 📊 Google Technologies Integration
 
-SQL Injection Prevention: All database operations utilize parameterized SQL queries.
+MindEase incorporates Google technologies to support analytics, visualization, and potential cloud deployment.
 
-Telemetry Sanitization: Analytics pipelines and Excel exports strip private message bodies to protect student confidentiality.
+| Technology | Purpose | Application |
+|---|---|---|
+| **Google Analytics 4 (GA4)** | Usage analytics | Monitor platform engagement and adoption |
+| **Google Charts** | Data visualization | Display counselling statistics and trends |
+| **Google Cloud** | Cloud deployment target | Potential deployment using App Engine or Compute Engine |
 
-🧱 Tech Stack
-Layer	Technologies
-Frontend	HTML5, CSS3, Google Charts
-Backend	Python 3.9+, Flask
-Database	MySQL
-AI Integration	Gemma AI (Local inference via Ollama)
-Analytics	Google Analytics 4 (GA4)
-Data & Reporting	Pandas, OpenPyXL (Excel import/export)
-Cloud Target	Google Cloud (App Engine / Compute Engine)
-📂 Project Structure
-Plaintext
+### Google Analytics 4 (GA4)
+
+Used to understand platform engagement and usage patterns.
+
+Possible metrics include:
+
+- Active users
+- Session frequency
+- Feature engagement
+- Platform adoption
+
+Counselling message content and sensitive student information should not be sent to analytics.
+
+### Google Charts
+
+Used in the Admin Dashboard to visualize:
+
+- Counselling request status (Pending / Responded / Ended)
+- Category-wise counselling activity
+- Overall counselling trends
+- Feedback and rating summaries
+
+### Google Cloud
+
+The application is designed with a backend and database architecture that can be adapted for cloud deployment.
+
+Potential deployment options include:
+
+- Google Cloud App Engine
+- Google Compute Engine
+- Google Cloud SQL for managed MySQL databases
+
+*Note: Cloud deployment is a target architecture unless an actual deployment has been completed.*
+
+---
+
+## 🔐 Security and Privacy
+
+MindEase aims to provide a secure and confidential counselling environment.
+
+Security considerations include:
+
+- **Role-Based Access Control (RBAC):** Restricts access based on Student, Teacher, and Admin roles.
+- **Authentication:** Provides login and session-based access.
+- **Confidential Conversations:** Counselling information is handled through the application.
+- **Anonymous Requests:** Supports anonymity where the corresponding functionality is enabled.
+- **SQL Injection Prevention:** Uses parameterized SQL queries for database operations.
+- **Responsible Analytics:** Sensitive counselling message content should be excluded from analytics events and reports.
+
+---
+
+## 🧱 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, Flask |
+| Database | MySQL |
+| AI Integration | Gemma AI through Ollama |
+| Analytics | Google Analytics 4 |
+| Visualization | Google Charts |
+| Excel Processing | Pandas, OpenPyXL |
+| Development Tools | VS Code, Git, GitHub |
+| Cloud Target | Google Cloud |
+
+---
+
+## 📂 Project Structure
+
+```text
 MindCloud/
-├── app.py                  # Main Flask application, routes, and controllers
-├── database.sql            # MySQL schema, tables, and initial setup script
-├── requirements.txt        # Python package dependencies
-├── static/                 # CSS stylesheets, JS scripts, and static assets
-├── templates/              # Jinja2 HTML templates (Student, Teacher, Admin views)
+│
+├── app.py                  # Main Flask application
+├── database.sql            # Database schema and initial data
+├── gemma_ai.py             # Gemma AI integration
+├── requirements.txt        # Python dependencies
+├── google_tech_used.txt    # Google technology details
+│
+├── static/
+│   └── style.css           # Application styles
+│
+├── templates/
+│   ├── student/            # Student interface templates
+│   ├── teacher/            # Teacher interface templates
+│   └── admin/              # Admin interface templates
+│
 └── README.md               # Project documentation
-⚙️ Setup & Installation
-Prerequisites
-Python 3.9+ installed
+```
 
-MySQL Server installed and running
+---
 
-Ollama installed locally with the Gemma model pulled (ollama pull gemma:2b or gemma2)
+## ⚙️ Setup and Installation
 
-1. Clone the Repository
-Bash
-git clone [https://github.com/keerthanam0905-22/MindCloud.git](https://github.com/keerthanam0905-22/MindCloud.git)
+### Prerequisites
+
+Install the following before running the application:
+
+- Python 3.9 or later
+- MySQL Server
+- Git
+- Ollama (for local Gemma AI functionality)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/keerthanam0905-22/MindCloud.git
+
 cd MindCloud
-2. Create a Virtual Environment & Install Dependencies
-Bash
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
-# On Windows:
+```
+
+Activate it on Windows:
+
+```powershell
 venv\Scripts\activate
-# On macOS/Linux:
+```
+
+For macOS/Linux:
+
+```bash
 source venv/bin/activate
+```
 
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-3. Configure the MySQL Database
-Start your MySQL server and create a new database (e.g., mindease_db).
+```
 
-Import the schema from database.sql:
+### 4. Configure the MySQL Database
 
-Bash
+1. Start your MySQL server.
+2. Create the database required by the application.
+3. Execute the SQL statements in `database.sql`.
+4. Open `app.py` and configure the database connection settings.
+
+Example MySQL import command:
+
+```bash
 mysql -u your_username -p mindease_db < database.sql
-Open app.py and update the database connection credentials (host, user, password, database) to match your local environment.
+```
 
-4. Start Local AI Service (Ollama)
-Ensure Ollama is running in the background so teachers can generate AI draft suggestions:
+Replace `your_username` and `mindease_db` with your actual MySQL username and database name.
 
-Bash
+**Important:** Never commit database passwords, API keys, or other secrets to GitHub. Use environment variables or a local `.env` file for sensitive configuration where supported.
+
+### 5. Configure Ollama and Gemma AI
+
+Install Ollama and download the Gemma model used by your application.
+
+For example:
+
+```bash
+ollama pull gemma:2b
+```
+
+Start the model:
+
+```bash
 ollama run gemma:2b
-5. Run the Application
-Bash
+```
+
+Use the exact model name configured in `gemma_ai.py`. If your project uses another Gemma model, replace `gemma:2b` accordingly.
+
+### 6. Run the Application
+
+```bash
 python app.py
-Navigate to http://127.0.0.1:5000 in your browser to access MindEase.
+```
 
-🧪 Demo Roles
-The platform supports three distinct role workflows out of the box (credentials can be pre-seeded via database.sql):
+Open the local application address displayed in your terminal. For a typical Flask development configuration, this may be:
 
-Student: Submit requests, chat with assigned teachers, respond to faculty outreach, and rate completed sessions.
+```text
+http://127.0.0.1:5000
+```
 
-Teacher: Upload academic Excel sheets, trigger proactive interventions, draft replies with Gemma AI, and export reports.
+---
 
-Admin: Assign student-teacher pairs, monitor institution-wide Google Charts metrics, and review anonymized feedback.
+## 🧪 Demo Roles
 
-🌟 Key Highlights
-Privacy-First Design: Built-in anonymity options and sanitized analytics protect vulnerable students.
+MindEase supports three primary user roles:
 
-Proactive Care: Bridges academic data (marks/attendance) with mental and personal well-being.
+| Role | Main Capabilities |
+|---|---|
+| **Student** | Submit counselling requests, continue conversations, respond to teacher requests, and provide feedback |
+| **Teacher** | Manage counselling requests, upload academic records, generate AI-assisted drafts, and export reports |
+| **Admin** | Manage users, assign teachers, monitor counselling activity, and view analytics |
 
-Ethical AI: Keeps educators in control while reducing administrative drafting overhead.
+Demo accounts may be configured in the database for demonstration purposes.
 
-Institutional Visibility: Turns fragmented conversations into actionable, anonymized campus insights.
+---
 
-MindEase — Combining human empathy, responsible AI, and data analytics for healthier educational communities.
+## 🌟 Key Highlights
 
-🔗 Repository: github.com/keerthanam0905-22/MindCloud
+- **Privacy-Conscious Design:** Focuses on confidentiality in student counselling interactions.
+- **Continuous Support:** Enables follow-up conversations instead of isolated counselling sessions.
+- **Proactive Intervention:** Connects academic performance monitoring with counselling workflows.
+- **Ethical AI Assistance:** Uses Gemma AI to support teachers while keeping humans in control.
+- **Data-Driven Insights:** Uses analytics and visualizations to understand institutional counselling activity.
+- **Scalable Architecture:** Uses Flask and MySQL with a potential path to cloud deployment.
+
+---
+
+## 🏁 Conclusion
+
+MindEase bridges the gap between academic performance, student well-being, and structured counselling.
+
+By combining human guidance, responsible AI assistance, and data-driven insights, the platform provides an organized approach to student support in educational institutions.
+
+**MindEase — Combining human empathy, responsible AI, and data analytics for healthier educational communities.**
+
+---
+
+## 🔗 Repository
+
+[**View MindEase on GitHub**](https://github.com/keerthanam0905-22/MindCloud)
+---
+
