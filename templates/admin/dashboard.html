@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-482XK0D475"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-482XK0D475');
+    </script>
+
+    <!-- GOOGLE CHARTS -->
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+    <style>
+        /* ================= BASE ================= */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #F4F6F8, #E6F2EC);
+            margin: 0;
+            color: #2E2E2E;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background: linear-gradient(90deg, #5F8D7E, #7DAA92);
+            color: white;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar .brand {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
+
+        .navbar .right a {
+            color: white;
+            margin-left: 22px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .navbar .right a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            left: 0;
+            bottom: -4px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .navbar .right a:hover::after {
+            width: 100%;
+        }
+
+        .navbar .logout {
+            background: white;
+            color: #5F8D7E;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout:hover {
+            background: #EEF6F2;
+            transform: scale(1.05);
+        }
+
+        /* ================= CONTENT ================= */
+        .container {
+            padding: 35px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        /* ================= CARD ================= */
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+        }
+
+        h3 {
+            color: #5F8D7E;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ================= CHARTS ================= */
+        .charts {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        table th {
+            background: #7DAA92;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        table tr:hover {
+            background: #F4F9F7;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #D6E3DD;
+        }
+
+        /* ================= ANIMATION ================= */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <script>
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(loadCharts);
+
+        function loadCharts() {
+            fetch('/admin/analytics')
+                .then(response => response.json())
+                .then(data => {
+                    drawStatusChart(data.status);
+                    drawCategoryChart(data.category);
+                });
+        }
+
+        function drawStatusChart(statusData) {
+            let data = new google.visualization.DataTable();
+            data.addColumn('string', 'Status');
+            data.addColumn('number', 'Count');
+
+            statusData.forEach(row => {
+                data.addRow([row[0], row[1]]);
+            });
+
+            let options = {
+                title: 'Counselling Status',
+                colors: ['#7DAA92', '#E57373', '#FFB74D'],
+                backgroundColor: 'transparent'
+            };
+
+            let chart = new google.visualization.PieChart(
+                document.getElementById('statusChart')
+            );
+            chart.draw(data, options);
+        }
+
+        function drawCategoryChart(categoryData) {
+            let data = new google.visualization.DataTable();
+            data.addColumn('string', 'Category');
+            data.addColumn('number', 'Count');
+
+            categoryData.forEach(row => {
+                data.addRow([row[0], row[1]]);
+            });
+
+            let options = {
+                title: 'Category-wise Counselling Requests',
+                colors: ['#5F8D7E'],
+                backgroundColor: 'transparent'
+            };
+
+            let chart = new google.visualization.ColumnChart(
+                document.getElementById('categoryChart')
+            );
+            chart.draw(data, options);
+        }
+    </script>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="brand">
+        Admin Panel — Welcome {{ username }}
+    </div>
+    <div class="right">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/create-user">Create User</a>
+        <a href="/admin/users">View Users</a>
+        <a href="/admin/assign">Assign Students</a>
+        <a href="/admin/sessions">Sessions</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+
+    <div class="card">
+        <h3>Admin Controls</h3>
+        <p>
+            Use the navigation bar above to manage users, assign students to teachers,
+            monitor counselling sessions, and view system analytics.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>System Analytics</h3>
+        <div class="charts">
+            <div id="statusChart" style="width: 450px; height: 300px;"></div>
+            <div id="categoryChart" style="width: 450px; height: 300px;"></div>
+        </div>
+
+        {% if feedbacks %}
+        <hr style="margin:25px 0;">
+        <h3>Student Feedback</h3>
+
+        <table>
+            <tr>
+               <th>Teacher</th>
+               <th>Rating</th>
+               <th>Feedback Message</th>
+            </tr>
+
+            {% for fb in feedbacks %}
+            <tr>
+                <td>{{ fb.teacher_name }}</td>
+                <td>
+                    {% if fb.student_rating %}
+                      ⭐ {{ fb.student_rating }}/5
+                    {% else %}
+                      -
+                    {% endif %}
+                </td>
+                <td>{{ fb.student_feedback }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
